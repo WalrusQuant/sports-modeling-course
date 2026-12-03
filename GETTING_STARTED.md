@@ -50,3 +50,7 @@ The controls still work.
 Replace the filename to open a later lesson. The lessons are numbered 01 through 08, in `lessons/`.
 
 The game data is already in `data/`. Nothing is downloaded when a lesson opens.
+
+## Companion guides
+
+Each lesson has a companion guide in `guides/`. The guides are numbered 01 through 08, from [guides/01_ratings_and_win_chance.md](guides/01_ratings_and_win_chance.md) through [guides/08_checking_a_model.md](guides/08_checking_a_model.md). The Guide column in the README lesson table links to the same files.
