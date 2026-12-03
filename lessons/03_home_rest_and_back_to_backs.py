@@ -79,8 +79,10 @@ def _(mo):
     wins a bit more than half the games, because many games are decided by
     one run or one goal.
 
-    Use the league menu for the rest charts. The short-rest slider decides
-    which gaps count as a short rest. A setting of 1 keeps only back-to-backs.
+    Use the league menu for the rest charts. The short-rest slider is the
+    longest gap that still counts as a short rest: the previous game was
+    at most that many days ago. A setting of 1 counts a second game on the
+    same day (gap 0) and a back-to-back (gap 1).
     """)
     return
 
@@ -170,11 +172,10 @@ def _(alt, games, league, league_games, mo, pl, short_rest):
             ),
             _chart,
             mo.md(
-                f"With short rest set to {short_rest.value} day"
-                f"{'' if short_rest.value == 1 else 's'} or fewer: "
+                f"Short rest is a gap of 0 through {short_rest.value}: "
                 f"**{_short.height}** team-games, average margin "
                 f"**{float(_short['margin'].mean()) if _short.height else float('nan'):+.2f}**. "
-                f"Longer rest: **{_longer.height}** team-games, average margin "
+                f"A longer gap: **{_longer.height}** team-games, average margin "
                 f"**{float(_longer['margin'].mean()) if _longer.height else float('nan'):+.2f}**."
             ),
             _by_gap,
@@ -240,28 +241,33 @@ def _(games, league, league_games, mo, pl, short_rest):
             "average_home_margin": round(float(frame["home_margin"].mean()), 2),
         }
 
+    _both = _joined.filter(pl.col("home_short") & pl.col("away_short"))
+    _only_home = _joined.filter(pl.col("home_short") & ~pl.col("away_short"))
+    _only_away = _joined.filter(~pl.col("home_short") & pl.col("away_short"))
+    _neither = _joined.filter(~pl.col("home_short") & ~pl.col("away_short"))
     _table = pl.DataFrame(
         [
-            _group(_joined.filter(pl.col("home_short")), "Home team on a short rest"),
-            _group(_joined.filter(pl.col("away_short")), "Away team on a short rest"),
-            _group(
-                _joined.filter(~pl.col("home_short") & ~pl.col("away_short")),
-                "Neither team on a short rest",
-            ),
+            _group(_both, "Both teams on a short rest"),
+            _group(_only_home, "Only the home team on a short rest"),
+            _group(_only_away, "Only the away team on a short rest"),
+            _group(_neither, "Neither team on a short rest"),
         ]
     )
-    _empty = _table.filter(pl.col("games") == 0).height
-    _empty_note = (
-        f" **{_empty}** of these groups have no games at this setting."
-        if _empty
-        else ""
-    )
+    _games_sum = int(_table["games"].sum())
     mo.vstack(
         [
             mo.md(
-                "Home win rate when someone is on a short rest. Neutral sites are "
-                "left out. A team with no previous game is not counted as being "
-                f"on a short rest.{_empty_note}"
+                f"These four rows split the **{_joined.height}** non-neutral "
+                f"{league.value} games. Each game is in one row, and the game "
+                f"counts add up to **{_games_sum}**."
+            ),
+            mo.md(
+                f"A team is on a short rest when it has already played and that "
+                f"game was at most **{short_rest.value}** days earlier, including "
+                "a second game on the same day. A team's first game is not a "
+                "short rest. Only the away team on a short rest is a home game "
+                "against a team that played recently. Only the home team is the "
+                "reverse. Both means the rest gap does not favor either side."
             ),
             _table,
         ]
