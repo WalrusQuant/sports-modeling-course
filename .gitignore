@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.marimo/
+__marimo__/
+.pytest_cache/
+.tavily/
+*.egg-info/
+dist/
+build/

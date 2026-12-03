@@ -1,2 +1,75 @@
-# sports-modeling-course
-Interactive sports modeling course in marimo
+# Sports modeling course
+
+Interactive lessons on team ratings. Each lesson is a [marimo](https://marimo.io) notebook: a short explanation, the frozen game results, and controls (sliders and dropdowns) that recompute the figures when you move them.
+
+The course covers how a rating becomes a win chance, how a rating moves after a game, home advantage and rest, Bayesian shrinkage, margin and total, NBA player logs, simulating a season, and checking a model with calibration and log loss.
+
+## Lessons
+
+Open them in this order.
+
+| | Notebook | What it covers |
+| --- | --- | --- |
+| 1 | `lessons/01_ratings_and_win_chance.py` | A rating is a number for team strength. A curve turns the gap between two ratings into a win chance. |
+| 2 | `lessons/02_updating_a_rating.py` | After each game the rating steps by `K` times the surprise. `K` is how fast the rating moves. |
+| 3 | `lessons/03_home_rest_and_back_to_backs.py` | Home win rates, days since the previous game, and back-to-backs. |
+| 4 | `lessons/04_bayesian_updating.py` | A prior, the games so far, and the posterior. A small sample is pulled toward the prior. |
+| 5 | `lessons/05_margin_and_total.py` | Points scored and allowed, so a prediction has a margin and a total. |
+| 6 | `lessons/06_player_ratings.py` | NBA plus/minus, shrunk toward zero, and the team's margin when a player is out. |
+| 7 | `lessons/07_simulating_a_season.py` | Replay the schedule from the game chances and see the spread of win totals. |
+| 8 | `lessons/08_checking_a_model.py` | Calibration and log loss for chances built from earlier games only. |
+
+Lesson 6 uses NBA player game logs. Public logs for MLB, NFL, and NHL are split by role (pitching and batting, passing and rushing and receiving, skaters and goalies), so those leagues are not in the player file.
+
+## Install
+
+Python 3.11 or newer.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+`pip install -e .` installs the same pinned packages and the `course` helpers.
+
+## Run a lesson
+
+From the repository root:
+
+```bash
+marimo edit lessons/01_ratings_and_win_chance.py
+```
+
+That opens the notebook in a browser. Move a slider or change a dropdown and the cells that read it run again.
+
+To serve a lesson as an app:
+
+```bash
+marimo run lessons/01_ratings_and_win_chance.py
+```
+
+Replace the filename to open a later lesson. The lessons read `data/games.parquet` (and, for lesson 6, `data/nba_player_games.parquet`) from disk. They do not download data when you open them.
+
+## Data snapshot
+
+The games are a frozen copy of public [sportsleader-data](https://github.com/WalrusQuant/sportsleader-data) release files. The manifest used to choose them is [`manifest.json`](https://github.com/WalrusQuant/sportsleader-data/releases/download/manifest/manifest.json), generated at `2026-12-03T10:17:28+00:00`.
+
+Stored games are **completed regular-season** rows only (`season_type == regular`, `completed == true`, both scores present). Postponed rows, canceled rows, and the postseason are left out. In-progress seasons are left out: NBA 2027 (325 rows), NFL 2026 (180 rows), and NHL 2027 (459 rows) on that manifest.
+
+NBA and NHL season numbers are the ending year used in those release files. NBA 2026 is the 2025–26 season. NHL 2026 is the 2025–26 season.
+
+| League | Season | Source file | Source rows | Stored rows |
+| --- | --- | --- | --- | --- |
+| MLB | 2026 | [mlb_games/2026.parquet](https://github.com/WalrusQuant/sportsleader-data/releases/download/mlb_games/2026.parquet) | 2499 | 2429 |
+| NBA | 2026 | [nba_games/2026.parquet](https://github.com/WalrusQuant/sportsleader-data/releases/download/nba_games/2026.parquet) | 1320 | 1231 |
+| NFL | 2025 | [nfl_games/2025.parquet](https://github.com/WalrusQuant/sportsleader-data/releases/download/nfl_games/2025.parquet) | 285 | 272 |
+| NHL | 2026 | [nhl_games/2026.parquet](https://github.com/WalrusQuant/sportsleader-data/releases/download/nhl_games/2026.parquet) | 1395 | 1312 |
+
+**5,244** games are stored in `data/games.parquet`.
+
+Lesson 6 also uses `data/nba_player_games.parquet`: NBA regular-season player game logs for 2026, **32,188** rows stored from **34,607** in [nba_player_game_logs/2026.parquet](https://github.com/WalrusQuant/sportsleader-data/releases/download/nba_player_game_logs/2026.parquet).
+
+`data/snapshot.json` records the source URL, source checksum, season, source row count, and stored row count for each file.
+
+Game and player rows are a filtered copy of sportsleader-data, which collects public data, chiefly from ESPN. This course is not affiliated with ESPN or the leagues. The files do not include ratings, forecasts, or betting lines. Ratings in the lessons are computed from these scores.
