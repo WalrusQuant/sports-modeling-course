@@ -199,10 +199,10 @@ def _(mo):
     mo.md("""
     ## What to notice
 
-    Early in the season one game is a large share of the evidence, so the
-    line jumps. Later, the same K is a smaller share of the story the rating
-    has already stored, and the line settles. K does that job directly: it
-    is how many rating points you are willing to move on a single surprise.
+    K is the same for every game, so the same surprise moves the rating as
+    much late in the season as early. Lesson 4 is different: imaginary games
+    make each new game a smaller share of the total. K is how many rating
+    points you are willing to move on a single surprise.
 
     Home edge lives in the chance, and it is added only for that game. It is
     kept out of the team rating, so a team is not marked stronger just for

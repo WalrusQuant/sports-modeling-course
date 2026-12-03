@@ -25,7 +25,7 @@ marimo edit lessons/05_margin_and_total.py
 
 1. **Pick a league and read the two histograms.** One chart is the home margin of every game. The other is the total points. The note under them names a close home win and a blowout home win. A win-loss record treats those two as the same result. The score does not.
 
-2. **Set the three sliders.** Imaginary games at the league average starts at 10. The home bump starts at this league's average home margin. The width of margins starts at the standard deviation of home margins. More imaginary games pull both teams toward the league average, so the predicted margin shrinks. A smaller width makes the win chance more extreme. A larger width pulls that chance back toward one half, even if the predicted margin stays put.
+2. **Set the three sliders.** Imaginary games at the league average starts at 10. The home bump starts at this league's average home margin. The width of margins starts at the standard deviation of home margins. More imaginary games pull both teams toward the league average, so the predicted margin moves toward the home bump. A smaller width makes the win chance more extreme. A larger width pulls that chance back toward one half, even if the predicted margin stays put.
 
 3. **Pick two teams.** Choose a home team and an away team. The output gives each team's offense and defense, a predicted score, the predicted margin, the predicted total, and the chance that the margin is positive. That chance uses a bell curve whose width is the Width of margins slider.
 
@@ -45,7 +45,7 @@ Try these before you open the answers.
 <summary>Answers</summary>
 
 1. Margin is home score minus away score. Total is home score plus away score.
-2. More imaginary games pull both teams toward the league average, so the predicted margin shrinks.
+2. More imaginary games pull both teams toward the league average, so the predicted margin moves toward the home bump.
 3. A larger width pulls the win chance back toward one half, even when the predicted margin stays put. A smaller width makes that chance more extreme.
 
 </details>

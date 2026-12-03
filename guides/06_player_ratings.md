@@ -24,7 +24,7 @@ marimo edit lessons/06_player_ratings.py
 
 2. **Read the player table.** Each row is a player on a team. A player who changed teams has one row per team. Compare plus/minus with shrunk plus/minus. Raise the imaginary-game count and the shrunk column moves toward zero. Players with fewer games move more.
 
-3. **Switch to games missed.** Pick a team. A game out is a did-not-play row. By default, a coach's decision is left out of that count. Turn on Count a coach's decision as a game out to include those. Minimum games out starts at 5. Then pick a player from the list, which shows how many games that player played and how many they were out.
+3. **Switch to games missed.** Pick a team. A game out is a did-not-play row. By default, a coach's decision is left out of that count. Turn on Count a coach's decision as a game out to include those. Minimum games out starts at 1. Then pick a player from the list, which shows how many games that player played and how many they were out.
 
 4. **Compare played and out.** You get the team's average scoring margin in games the player played, and in games the player was out, plus the difference. The list of games out shows the date, the opponent, the reason, and the team margin. Opponents and the rest of the roster change between these games. A handful of absences can swing the gap.
 

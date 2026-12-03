@@ -155,7 +155,7 @@ def _(games, mo, team_options):
         start=1,
         stop=20,
         step=1,
-        value=5,
+        value=1,
         label="Minimum games out",
         show_value=True,
         include_input=True,
