@@ -31,6 +31,8 @@ def _(mo):
     mo.md("""
     # Home advantage, rest, and back-to-backs
 
+    Companion guide: [guides/03_home_rest_and_back_to_backs.md](../guides/03_home_rest_and_back_to_backs.md).
+
     A rating that ignores the calendar treats every game as the same kind of
     game. The scores in the snapshot say otherwise. Home teams win more often
     than away teams. Teams that played yesterday often score a bit worse than
