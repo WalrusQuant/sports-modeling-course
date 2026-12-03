@@ -4,6 +4,8 @@ Interactive lessons on team ratings. Each lesson is a [marimo](https://marimo.io
 
 The course covers how a rating becomes a win chance, how a rating moves after a game, home advantage and rest, Bayesian shrinkage, margin and total, NBA player logs, simulating a season, and checking a model with calibration and log loss.
 
+Start with the getting-started guide, [GETTING_STARTED.md](GETTING_STARTED.md).
+
 ## Lessons
 
 Open them in this order.
