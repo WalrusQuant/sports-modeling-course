@@ -234,10 +234,12 @@ def _(mo):
     mo.md("""
     ## What to notice
 
-    Mean simulated wins track actual wins closely, because the ratings were
-    taken from this same season. The useful part of the picture is the gap
-    between the 10th and 90th percentile: how many wins a team with this
-    strength might have won on another roll of the same schedule.
+    The simulated mean is a typical win total for these ratings on this
+    schedule. It is a replay of the season, not a forecast made before the
+    games, and it does not have to match the actual total. Some actual
+    totals sit near the mean. Some sit outside the 10th-to-90th range.
+    That range is the luck still left in the schedule: how many wins this
+    strength might have produced on another roll.
 
     Change the seed to draw a new set of seasons. The percentiles should
     stay in the same neighborhood. If they jump around, add more simulated seasons.
