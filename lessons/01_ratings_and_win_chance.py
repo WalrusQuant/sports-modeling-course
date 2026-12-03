@@ -46,7 +46,7 @@ def _(mo):
     mo.md("""
     # What a team rating is
 
-    Companion guide: [guides/01_ratings_and_win_chance.md](../guides/01_ratings_and_win_chance.md).
+    Companion guide: [guides/01_ratings_and_win_chance.md](https://github.com/WalrusQuant/sports-modeling-course/blob/main/guides/01_ratings_and_win_chance.md).
 
     A **rating** is a number that stands for how strong a team is. A higher
     number means a stronger team. The number does not, by itself, say who

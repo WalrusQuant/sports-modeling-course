@@ -8,8 +8,10 @@ Calibration groups games by the chance given to the home team and asks how often
 
 ## How to open this lesson
 
+From the repository root, open the lesson in the editor so the code stays visible:
+
 ```bash
-marimo run lessons/08_checking_a_model.py
+marimo edit lessons/08_checking_a_model.py
 ```
 
 ## Walkthrough
@@ -29,3 +31,16 @@ marimo run lessons/08_checking_a_model.py
 1. What does a dot above the dashed line mean?
 2. Is a smaller log loss better or worse?
 3. Why does this lesson refuse to use later games when it rates a team before a game?
+
+Try these before you open the answers.
+
+<details>
+<summary>Answers</summary>
+
+1. A dot above the dashed line means the home team won more often than the chance given to those games. A dot on the line means that bin won as often as the chance said. A dot below means the home team won less often.
+2. Smaller is better. Log loss is the average cost of the chances. A result you called likely costs a little. A result you called rare costs a lot.
+3. Before each game, offense and defense use only games already played. The chance is recorded before the ratings are updated with that game. Later games are not part of the rating used for that chance.
+
+</details>
+
+This is the last lesson. The lesson list is in the [README](../README.md#lessons).

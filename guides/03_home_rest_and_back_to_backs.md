@@ -6,8 +6,10 @@ You will measure two things from the scores: how often the home team wins, and h
 
 ## How to open this lesson
 
+From the repository root, open the lesson in the editor so the code stays visible:
+
 ```bash
-marimo run lessons/03_home_rest_and_back_to_backs.py
+marimo edit lessons/03_home_rest_and_back_to_backs.py
 ```
 
 ## Walkthrough
@@ -31,3 +33,16 @@ marimo run lessons/03_home_rest_and_back_to_backs.py
 1. What is the difference between a gap of 0 and a gap of 1?
 2. At a short-rest setting of 1, which gaps count as short rest?
 3. Why are the four rows of the rest split able to add up to all non-neutral games?
+
+Try these before you open the answers.
+
+<details>
+<summary>Answers</summary>
+
+1. A gap of 1 means the previous game was yesterday: a back-to-back. A gap of 0 is a second game on the same day.
+2. A setting of 1 counts a gap of 0 and a gap of 1: a second game on the same day, and a back-to-back.
+3. Each non-neutral game is in exactly one row: both teams on a short rest, only the home team, only the away team, or neither. Those four counts are a split of the same games, so they add up.
+
+</details>
+
+Next: [Lesson 4. Bayesian updating](04_bayesian_updating.md).

@@ -30,7 +30,7 @@ def _(mo):
     mo.md("""
     # A prior, the games so far, and the posterior
 
-    Companion guide: [guides/04_bayesian_updating.md](../guides/04_bayesian_updating.md).
+    Companion guide: [guides/04_bayesian_updating.md](https://github.com/WalrusQuant/sports-modeling-course/blob/main/guides/04_bayesian_updating.md).
 
     A raw win rate after a handful of games can be 1.000 or 0.000. That is
     what happened. It is a shaky guess about the team.

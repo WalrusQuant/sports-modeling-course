@@ -8,8 +8,10 @@ The chances come from the points model in lesson 5. Offense and defense are fit 
 
 ## How to open this lesson
 
+From the repository root, open the lesson in the editor so the code stays visible:
+
 ```bash
-marimo run lessons/07_simulating_a_season.py
+marimo edit lessons/07_simulating_a_season.py
 ```
 
 ## Walkthrough
@@ -31,3 +33,16 @@ marimo run lessons/07_simulating_a_season.py
 1. Why do mean simulated wins sit close to actual wins in this lesson?
 2. What does the gap between the 10th and 90th percentile describe?
 3. What does the random seed change?
+
+Try these before you open the answers.
+
+<details>
+<summary>Answers</summary>
+
+1. Offense and defense are fit to the whole season, and that same schedule is replayed. Mean simulated wins track actual wins because the ratings were taken from these same games.
+2. It is the spread of win totals around that strength: how many wins this strength might have produced on another roll of the same schedule. The lesson calls that spread the luck around those strengths.
+3. The seed picks the random draws. The same seed repeats the same replays. A different seed draws a new set.
+
+</details>
+
+Next: [Lesson 8. Checking a model](08_checking_a_model.md).

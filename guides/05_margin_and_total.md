@@ -13,8 +13,10 @@ The home bump is removed from the season averages first, then put back for a hom
 
 ## How to open this lesson
 
+From the repository root, open the lesson in the editor so the code stays visible:
+
 ```bash
-marimo run lessons/05_margin_and_total.py
+marimo edit lessons/05_margin_and_total.py
 ```
 
 ## Walkthrough
@@ -34,3 +36,16 @@ marimo run lessons/05_margin_and_total.py
 1. What is the difference between margin and total?
 2. What happens to the predicted margin when you add more imaginary games?
 3. What happens to the win chance when you widen the margin width and leave the predicted margin alone?
+
+Try these before you open the answers.
+
+<details>
+<summary>Answers</summary>
+
+1. Margin is home score minus away score. Total is home score plus away score.
+2. More imaginary games pull both teams toward the league average, so the predicted margin shrinks.
+3. A larger width pulls the win chance back toward one half, even when the predicted margin stays put. A smaller width makes that chance more extreme.
+
+</details>
+
+Next: [Lesson 6. Player ratings](06_player_ratings.md).
