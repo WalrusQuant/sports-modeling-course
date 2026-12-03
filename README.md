@@ -10,16 +10,16 @@ Start with the getting-started guide, [GETTING_STARTED.md](GETTING_STARTED.md).
 
 Open them in this order.
 
-| | Notebook | What it covers |
-| --- | --- | --- |
-| 1 | `lessons/01_ratings_and_win_chance.py` | A rating is a number for team strength. A curve turns the gap between two ratings into a win chance. |
-| 2 | `lessons/02_updating_a_rating.py` | After each game the rating steps by `K` times the surprise. `K` is how fast the rating moves. |
-| 3 | `lessons/03_home_rest_and_back_to_backs.py` | Home win rates, days since the previous game, and back-to-backs. |
-| 4 | `lessons/04_bayesian_updating.py` | A prior, the games so far, and the posterior. A small sample is pulled toward the prior. |
-| 5 | `lessons/05_margin_and_total.py` | Points scored and allowed, so a prediction has a margin and a total. |
-| 6 | `lessons/06_player_ratings.py` | NBA plus/minus, shrunk toward zero, and the team's margin when a player is out. |
-| 7 | `lessons/07_simulating_a_season.py` | Replay the schedule from the game chances and see the spread of win totals. |
-| 8 | `lessons/08_checking_a_model.py` | Calibration and log loss for chances built from earlier games only. |
+| | Notebook | Guide | What it covers |
+| --- | --- | --- | --- |
+| 1 | `lessons/01_ratings_and_win_chance.py` | [guide](guides/01_ratings_and_win_chance.md) | A rating is a number for team strength. A curve turns the gap between two ratings into a win chance. |
+| 2 | `lessons/02_updating_a_rating.py` | [guide](guides/02_updating_a_rating.md) | After each game the rating steps by `K` times the surprise. `K` is how fast the rating moves. |
+| 3 | `lessons/03_home_rest_and_back_to_backs.py` | [guide](guides/03_home_rest_and_back_to_backs.md) | Home win rates, days since the previous game, and back-to-backs. |
+| 4 | `lessons/04_bayesian_updating.py` | [guide](guides/04_bayesian_updating.md) | A prior, the games so far, and the posterior. A small sample is pulled toward the prior. |
+| 5 | `lessons/05_margin_and_total.py` | [guide](guides/05_margin_and_total.md) | Points scored and allowed, so a prediction has a margin and a total. |
+| 6 | `lessons/06_player_ratings.py` | [guide](guides/06_player_ratings.md) | NBA plus/minus, shrunk toward zero, and the team's margin when a player is out. |
+| 7 | `lessons/07_simulating_a_season.py` | [guide](guides/07_simulating_a_season.md) | Replay the schedule from the game chances and see the spread of win totals. |
+| 8 | `lessons/08_checking_a_model.py` | [guide](guides/08_checking_a_model.md) | Calibration and log loss for chances built from earlier games only. |
 
 Lesson 6 uses NBA player game logs. Public logs for MLB, NFL, and NHL are split by role (pitching and batting, passing and rushing and receiving, skaters and goalies), so those leagues are not in the player file.
 

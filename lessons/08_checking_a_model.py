@@ -42,6 +42,8 @@ def _(mo):
     mo.md("""
     # Checking a model
 
+    Companion guide: [guides/08_checking_a_model.md](../guides/08_checking_a_model.md).
+
     A chance is useful when the things you called 70% really happen about
     70% of the time, and when the chances you wrote down score well against
     the results.

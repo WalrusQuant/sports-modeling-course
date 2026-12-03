@@ -48,6 +48,8 @@ def _(mo):
     mo.md("""
     # Margin and total
 
+    Companion guide: [guides/05_margin_and_total.md](../guides/05_margin_and_total.md).
+
     A win and a loss throw the score away. A one-point win and a twenty-point
     win become the same result. The score has two extra pieces:
 
