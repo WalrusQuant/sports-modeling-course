@@ -45,7 +45,7 @@ def _(mo):
     mo.md("""
     # Simulating a season
 
-    Companion guide: [guides/07_simulating_a_season.md](../guides/07_simulating_a_season.md).
+    Companion guide: [guides/07_simulating_a_season.md](https://github.com/WalrusQuant/sports-modeling-course/blob/main/guides/07_simulating_a_season.md).
 
     A win chance is one game. A season is the whole schedule. Simulation
     turns the chances into season records: for each game, draw a random

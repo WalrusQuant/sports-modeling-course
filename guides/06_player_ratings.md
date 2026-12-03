@@ -12,8 +12,10 @@ The imaginary games are games of plus/minus zero. A short run of good or bad on-
 
 ## How to open this lesson
 
+From the repository root, open the lesson in the editor so the code stays visible:
+
 ```bash
-marimo run lessons/06_player_ratings.py
+marimo edit lessons/06_player_ratings.py
 ```
 
 ## Walkthrough
@@ -33,3 +35,16 @@ marimo run lessons/06_player_ratings.py
 1. What does the shrunk plus/minus do to a player with only a few games?
 2. Why might a coach's decision be left out of games out?
 3. Why can plus/minus and the played-versus-out margin disagree?
+
+Try these before you open the answers.
+
+<details>
+<summary>Answers</summary>
+
+1. The shrunk rating is games / (games + imaginary games) times average plus/minus, and the imaginary games count as plus/minus zero. The slider starts at 10 imaginary games. A player with few games keeps a smaller share of their average, so the rating is pulled harder toward zero.
+2. The lesson leaves a coach's decision out of games out unless you turn on "Count a coach's decision as a game out." The default comparison is about absences the log lists for another reason.
+3. Plus/minus follows the minutes a player was on the court. The played-versus-out margin follows games the player missed entirely. They describe different sets of minutes and games, so they can disagree.
+
+</details>
+
+Next: [Lesson 7. Simulating a season](07_simulating_a_season.md).

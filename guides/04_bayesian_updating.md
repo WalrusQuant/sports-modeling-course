@@ -12,8 +12,10 @@ a is the imaginary wins, and also the imaginary losses. w is real wins. l is rea
 
 ## How to open this lesson
 
+From the repository root, open the lesson in the editor so the code stays visible:
+
 ```bash
-marimo run lessons/04_bayesian_updating.py
+marimo edit lessons/04_bayesian_updating.py
 ```
 
 ## Walkthrough
@@ -37,3 +39,16 @@ marimo run lessons/04_bayesian_updating.py
 1. After 2 wins and 0 losses, with 8 imaginary wins and 8 imaginary losses, is the posterior closer to 1 or to one half?
 2. What happens to that pull as the team plays more games?
 3. On the scatter, what does a dot near the dashed line mean?
+
+Try these before you open the answers.
+
+<details>
+<summary>Answers</summary>
+
+1. Closer to one half. The lesson's posterior is (a + w) / (2a + w + l). With a = 8, w = 2, and l = 0, that is (8 + 2) / (16 + 2 + 0) = 10/18. The raw win rate is 2/2 = 1. 10/18 is closer to one half than to 1.
+2. The imaginary games are 2a of the games inside the posterior. As real games are added, that share shrinks, and the posterior moves toward the raw win rate. The pull toward one half gets weaker.
+3. The dashed line is where the posterior equals the raw win rate. A dot near that line means the prior is a small share of the total, so the posterior has stayed close to the raw rate.
+
+</details>
+
+Next: [Lesson 5. Margin and total](05_margin_and_total.md).

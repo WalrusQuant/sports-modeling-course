@@ -30,7 +30,7 @@ def _(mo, players):
     mo.md(f"""
     # Player ratings, and games missed
 
-    Companion guide: [guides/06_player_ratings.md](../guides/06_player_ratings.md).
+    Companion guide: [guides/06_player_ratings.md](https://github.com/WalrusQuant/sports-modeling-course/blob/main/guides/06_player_ratings.md).
 
     A team rating hides who was on the floor. This lesson uses the NBA
     player game log in the snapshot: **{players.height:,}** regular-season

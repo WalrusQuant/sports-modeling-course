@@ -31,7 +31,7 @@ def _(mo):
     mo.md("""
     # Updating a rating after a game
 
-    Companion guide: [guides/02_updating_a_rating.md](../guides/02_updating_a_rating.md).
+    Companion guide: [guides/02_updating_a_rating.md](https://github.com/WalrusQuant/sports-modeling-course/blob/main/guides/02_updating_a_rating.md).
 
     Lesson 1 turned a rating gap into a win chance. This lesson moves the
     ratings after each game.

@@ -6,15 +6,15 @@ You will learn that a rating is a number for team strength, and that the gap bet
 
 ## How to open this lesson
 
-Open the lesson as an app, with the code hidden:
+From the repository root, open the lesson in the editor so the code stays visible:
 
 ```bash
-marimo run lessons/01_ratings_and_win_chance.py
+marimo edit lessons/01_ratings_and_win_chance.py
 ```
 
 ## Walkthrough
 
-1. **Skip the setup.** If you opened the editor, the first cell imports libraries and loads the data. You do not change it. Scroll to the heading What a team rating is.
+1. **Skip the setup.** The first cell imports libraries and loads the data. You do not change it. Scroll to the heading What a team rating is.
 
 2. **Read what a rating is.** A higher rating means a stronger team. The rating itself is not a win chance. You still have to compare two teams. The lesson also says the games are one frozen set of completed regular-season results, so later lessons use the same file.
 
@@ -37,3 +37,16 @@ marimo run lessons/01_ratings_and_win_chance.py
 1. Why isn't a team's rating already a win chance?
 2. What does increasing the scale do to the curve?
 3. What is the margin rating, and why can home and away games both sit inside it?
+
+Try these before you open the answers.
+
+<details>
+<summary>Answers</summary>
+
+1. A rating is a number for how strong a team is. The lesson says that number does not, by itself, say who wins. You still turn the gap between two ratings into a win chance with the curve.
+2. A bigger scale pulls every chance toward one half, so the curve flattens. A smaller scale makes the favorite look harder to beat.
+3. The margin rating is the team's average scoring margin: points scored minus points allowed, per game. Home games and away games are mixed together in that average, so both sit inside it.
+
+</details>
+
+Next: [Lesson 2. Updating a rating](02_updating_a_rating.md).

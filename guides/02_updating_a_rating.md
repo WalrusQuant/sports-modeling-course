@@ -12,8 +12,10 @@ A win is result 1, a loss is result 0, and a tie is result 0.5. K is the step si
 
 ## How to open this lesson
 
+From the repository root, open the lesson in the editor so the code stays visible:
+
 ```bash
-marimo run lessons/02_updating_a_rating.py
+marimo edit lessons/02_updating_a_rating.py
 ```
 
 ## Walkthrough
@@ -35,3 +37,16 @@ marimo run lessons/02_updating_a_rating.py
 1. If a team wins a game it was already a heavy favorite to win, does the rating move a little or a lot?
 2. What happens to the blue line when you set K to 5?
 3. Why is the home edge kept out of the stored team rating?
+
+Try these before you open the answers.
+
+<details>
+<summary>Answers</summary>
+
+1. A little. The step is K times (result − chance). A win the model already expected has a chance near 1, so result − chance is small.
+2. The blue line is the step size on the slider. Orange is a fixed step of K = 5. Set the slider to 5 and the two lines lie on top of each other.
+3. The home edge is added only when that game's win chance is computed. It is not stored in the team rating, so a team is not marked stronger just for playing at home.
+
+</details>
+
+Next: [Lesson 3. Home, rest, and back-to-backs](03_home_rest_and_back_to_backs.md).
