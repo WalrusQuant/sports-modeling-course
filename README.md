@@ -73,3 +73,11 @@ Lesson 6 also uses `data/nba_player_games.parquet`: NBA regular-season player ga
 `data/snapshot.json` records the source URL, source checksum, season, source row count, and stored row count for each file.
 
 Game and player rows are a filtered copy of sportsleader-data, which collects public data, chiefly from ESPN. This course is not affiliated with ESPN or the leagues. The files do not include ratings, forecasts, or betting lines. Ratings in the lessons are computed from these scores.
+
+## License
+
+The lessons and course code are under the MIT license. See `LICENSE`.
+
+Marimo is a dependency and stays under Apache 2.0. This repository does not include marimo's code.
+
+The frozen game and player files in `data/` are a filtered copy of public sportsleader-data. The underlying rows stay under the terms of their sources, chiefly ESPN. This MIT license does not relicense that data.
