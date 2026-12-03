@@ -129,15 +129,19 @@ def predict_points(
     offense_away: float,
     defense_away: float,
     home_edge: float,
+    league_ppg: float,
 ) -> tuple[float, float]:
     """Predicted home and away points for one game.
 
-    Each side's points are the average of its own offense and the
-    opponent's defense. A home game then adds half the home bump to the
-    home side and subtracts half from the away side.
+    Offense and defense are points per game, each near `league_ppg`.
+    Add one team's scoring to the points the opponent allows, then
+    subtract the league level once so that average is not counted twice.
+    Averaging the two levels would cut the strength gap about in half.
+    A home game adds half the home bump to the home side and subtracts
+    half from the away side. A neutral site passes `home_edge` of 0.
     """
-    home_points = (offense_home + defense_away) / 2.0 + home_edge / 2.0
-    away_points = (offense_away + defense_home) / 2.0 - home_edge / 2.0
+    home_points = offense_home + defense_away - league_ppg + home_edge / 2.0
+    away_points = offense_away + defense_home - league_ppg - home_edge / 2.0
     return home_points, away_points
 
 
@@ -154,7 +158,7 @@ def game_probabilities(
     lesson 7 uses. Lesson 8 uses `walk_forward` instead, so each chance
     is built only from earlier games.
     """
-    fitted, _league_ppg = fit_team_points(games, prior_games, home_edge)
+    fitted, league_ppg = fit_team_points(games, prior_games, home_edge)
     by_team = {row["abbr"]: row for row in fitted.iter_rows(named=True)}
     rows = []
     for game in games.sort(["game_date", "game_id"]).iter_rows(named=True):
@@ -167,6 +171,7 @@ def game_probabilities(
             away["offense"],
             away["defense"],
             edge,
+            league_ppg,
         )
         margin = home_points - away_points
         rows.append(
@@ -223,6 +228,7 @@ def walk_forward(
             shrunk(away, scored),
             shrunk(away, allowed),
             edge,
+            league_ppg,
         )
         margin = home_points - away_points
         if game["home_score"] > game["away_score"]:

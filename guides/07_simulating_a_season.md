@@ -22,7 +22,7 @@ marimo edit lessons/07_simulating_a_season.py
 
 3. **Pick a team and read the histogram.** The bars are how many simulated seasons ended at each win total for that team. The orange line is the team's actual wins in the snapshot. The text gives the mean simulated wins and the range that holds 80% of the replays, from the 10th percentile to the 90th.
 
-4. **Read the league table.** Each team has actual wins, mean simulated wins, and those two percentiles. Mean simulated wins track actual wins closely, because the ratings were taken from this same season. The useful part is the gap between the 10th and 90th percentile: how many wins this strength might have produced on another roll of the same schedule.
+4. **Read the league table.** Each team has actual wins, mean simulated wins, and those two percentiles. The mean is a typical total for these ratings on this schedule. It is a replay, not a forecast made before the season, and the actual total can sit away from it, including outside the 10th-to-90th range. That range is how many wins this strength might have produced on another roll of the same schedule.
 
 5. **Change the seed, then add seasons.** Change the seed. The percentiles should stay in the same neighborhood. If they jump around, raise the number of simulated seasons.
 
@@ -30,7 +30,7 @@ marimo edit lessons/07_simulating_a_season.py
 
 ## Check yourself
 
-1. Why do mean simulated wins sit close to actual wins in this lesson?
+1. The ratings were fit to this same season. What is the simulated mean, and what can the actual win total still do?
 2. What does the gap between the 10th and 90th percentile describe?
 3. What does the random seed change?
 
@@ -39,7 +39,7 @@ Try these before you open the answers.
 <details>
 <summary>Answers</summary>
 
-1. Offense and defense are fit to the whole season, and that same schedule is replayed. Mean simulated wins track actual wins because the ratings were taken from these same games.
+1. The simulated mean is a typical win total for these ratings on this schedule. It is a replay of the season, not a forecast made before the games. The actual total can still sit away from that mean, including outside the 10th-to-90th range.
 2. It is the spread of win totals around that strength: how many wins this strength might have produced on another roll of the same schedule. The lesson calls that spread the luck around those strengths.
 3. The seed picks the random draws. The same seed repeats the same replays. A different seed draws a new set.
 

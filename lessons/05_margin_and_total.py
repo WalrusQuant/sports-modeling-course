@@ -57,15 +57,20 @@ def _(mo):
     - **Total**: home score plus away score. How many points the game produced.
 
     This lesson gives each team an offense (points scored per game) and a
-    defense (points allowed per game). A prediction for a game is
+    defense (points allowed per game). Both are levels near the league
+    scoring level. A prediction adds the home team's offense to the points
+    the away team allows, then subtracts the league level once, so that
+    average is not counted twice:
 
-    `home points = (home offense + away defense) / 2 + home bump / 2`
+    `home points = home offense + away defense − league points per team + home bump / 2`
 
-    `away points = (away offense + home defense) / 2 − home bump / 2`
+    `away points = away offense + home defense − league points per team − home bump / 2`
 
-    Margin is the difference. Total is the sum. The home bump is taken out of
-    the season averages first, then put back for a home game, so it is not
-    counted twice. Neutral sites get a bump of zero.
+    Averaging those two levels instead would cut the gap between a strong
+    team and a weak team about in half. Margin is the difference. Total is
+    the sum. The home bump is taken out of the season averages first, then
+    put back for a home game, so it is not counted twice. Neutral sites get
+    a bump of zero.
 
     The averages are pulled toward the league scoring level by a number of
     imaginary games, the same idea as the prior in lesson 4.
@@ -241,6 +246,7 @@ def _(
         _away["offense"],
         _away["defense"],
         home_edge.value,
+        _league_ppg,
     )
     _chance = normal_win_chance(_hp - _ap, sigma.value)
     _meetings = _df.filter(

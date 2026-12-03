@@ -4,12 +4,14 @@
 
 You will predict a score, not just a winner. Margin is home score minus away score. Total is home score plus away score. Each team gets an offense, points scored per game, and a defense, points allowed per game.
 
+Offense and defense are each a points-per-game level, near the league scoring level. Add the home team's offense to the points the away team allows, then subtract the league level once, so that average is not counted twice:
+
 ```text
-home points = (home offense + away defense) / 2 + home bump / 2
-away points = (away offense + home defense) / 2 − home bump / 2
+home points = home offense + away defense − league points per team + home bump / 2
+away points = away offense + home defense − league points per team − home bump / 2
 ```
 
-The home bump is removed from the season averages first, then put back for a home game, so it is not counted twice. Neutral sites get a bump of zero. The team averages are pulled toward the league scoring level by imaginary games, the same idea as the prior in lesson 4.
+Averaging those two levels instead would cut the gap between a strong team and a weak team about in half. The home bump is removed from the season averages first, then put back for a home game, so it is not counted twice. Neutral sites get a bump of zero. The team averages are pulled toward the league scoring level by imaginary games, the same idea as the prior in lesson 4.
 
 ## How to open this lesson
 
