@@ -254,6 +254,8 @@ def _(games, league, league_games, mo, pl, short_rest):
         ]
     )
     _games_sum = int(_table["games"].sum())
+    _cutoff = int(short_rest.value)
+    _unit = "day" if _cutoff == 1 else "days"
     mo.vstack(
         [
             mo.md(
@@ -261,14 +263,17 @@ def _(games, league, league_games, mo, pl, short_rest):
                 f"{league.value} games. Each game is in one row, and the game "
                 f"counts add up to **{_games_sum}**."
             ),
-            mo.md(
-                f"A team is on a short rest when it has already played and that "
-                f"game was at most **{short_rest.value}** days earlier, including "
-                "a second game on the same day. A team's first game is not a "
-                "short rest. Only the away team on a short rest is a home game "
-                "against a team that played recently. Only the home team is the "
-                "reverse. Both means the rest gap does not favor either side."
-            ),
+            mo.md(f"""
+A team is on a short rest when it has already played and its previous game was at most **{_cutoff}** {_unit} earlier. A second game on the same day counts. A team with no earlier game in this snapshot is outside that cutoff.
+
+**Both teams on a short rest.** Both previous games fall inside the cutoff. The two gaps can still differ.
+
+**Only the home team on a short rest.** The home team's previous game falls inside the cutoff. The away team's does not: it was longer ago, or the away team has not played yet.
+
+**Only the away team on a short rest.** The away team's previous game falls inside the cutoff. The home team's does not: it was longer ago, or the home team has not played yet.
+
+**Neither team on a short rest.** Neither team's previous game falls inside the cutoff.
+"""),
             _table,
         ]
     )
