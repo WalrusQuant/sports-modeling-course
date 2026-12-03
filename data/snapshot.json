@@ -1,0 +1,65 @@
+{
+  "description": "Frozen schedule and results used by every lesson. Copied from public sportsleader-data release files. Lessons read these files only.",
+  "manifest_url": "https://github.com/WalrusQuant/sportsleader-data/releases/download/manifest/manifest.json",
+  "manifest_generated_at": "2026-12-03T10:17:28+00:00",
+  "copied_on": "2026-12-03",
+  "games_file": "data/games.parquet",
+  "games_stored_rows": 5244,
+  "games_stored_sha256": "658a305cd8320649d4b66becdf9f8bf5a5d9ad41da5693b8f36bf69f46235bd4",
+  "games_filter": "season_type == regular and completed == true and both scores present. Postponed and canceled rows are left out. Postseason rows are left out.",
+  "games": [
+    {
+      "league": "MLB",
+      "season": 2026,
+      "source_url": "https://github.com/WalrusQuant/sportsleader-data/releases/download/mlb_games/2026.parquet",
+      "source_rows": 2499,
+      "source_sha256": "79b03b05a67c05637107f60dc64e28d3469dd31232442dc56463c4597c1d0898",
+      "source_updated_at": "2026-11-04T03:50:08+00:00",
+      "stored_rows": 2429,
+      "why_this_season": "Most recent MLB season in the manifest. The file runs through 2026-10-28, and every regular-season row is either final or a postponed or canceled game with no score. The next season is not in the manifest."
+    },
+    {
+      "league": "NBA",
+      "season": 2026,
+      "source_url": "https://github.com/WalrusQuant/sportsleader-data/releases/download/nba_games/2026.parquet",
+      "source_rows": 1320,
+      "source_sha256": "8d4c166b1c9d2d90721c50aebc90ef1afd9281a1183a5f8c3fc46462778dabb5",
+      "source_updated_at": "2026-10-31T15:29:04+00:00",
+      "stored_rows": 1231,
+      "why_this_season": "Most recent finished NBA season. The 2027 file is the in-progress season (325 rows on the manifest dated 2026-12-03) and is not used."
+    },
+    {
+      "league": "NFL",
+      "season": 2025,
+      "source_url": "https://github.com/WalrusQuant/sportsleader-data/releases/download/nfl_games/2025.parquet",
+      "source_rows": 285,
+      "source_sha256": "6f85c91327980f443d1d85a4560825e6e61fe26b07cb5d69ed166e7a28f1fef0",
+      "source_updated_at": "2026-10-31T15:29:09+00:00",
+      "stored_rows": 272,
+      "why_this_season": "Most recent finished NFL season. The 2026 file is the in-progress season (180 rows on the manifest dated 2026-12-03) and is not used."
+    },
+    {
+      "league": "NHL",
+      "season": 2026,
+      "source_url": "https://github.com/WalrusQuant/sportsleader-data/releases/download/nhl_games/2026.parquet",
+      "source_rows": 1395,
+      "source_sha256": "7172eb797845fe6ea948055ac12734a38a8eb63a7dcc4f6682b6824f199e9dd5",
+      "source_updated_at": "2026-10-31T15:29:10+00:00",
+      "stored_rows": 1312,
+      "why_this_season": "Most recent finished NHL season. The 2027 file is the in-progress season (459 rows on the manifest dated 2026-12-03) and is not used."
+    }
+  ],
+  "nba_player_games": {
+    "league": "NBA",
+    "season": 2026,
+    "source_url": "https://github.com/WalrusQuant/sportsleader-data/releases/download/nba_player_game_logs/2026.parquet",
+    "source_rows": 34607,
+    "source_sha256": "e0ff17c86bccd174de69d39194473e30cb462d07a71c9852de0327421b01ac2f",
+    "source_updated_at": "2026-10-31T15:29:08+00:00",
+    "stored_rows": 32188,
+    "stored_file": "data/nba_player_games.parquet",
+    "why": "Lesson 6 needs one row per player per game with minutes, points, plus/minus, and a did-not-play flag. The NBA player_game_logs file has those columns. Other leagues split players across batting, pitching, skating, goalie, passing, rushing, and receiving files, so they are not in this snapshot."
+  },
+  "nba_player_games_stored_sha256": "b2cdde2a92538c3466481ac60fe9d862e2e666ef2f0c30dc7bd97d3c15e788a9",
+  "attribution": "Rows are a filtered copy of sportsleader-data release assets (https://github.com/WalrusQuant/sportsleader-data), which collects public game and box-score data, chiefly from ESPN. This course is not affiliated with ESPN or the leagues. The files do not include ratings, forecasts, or betting lines."
+}
