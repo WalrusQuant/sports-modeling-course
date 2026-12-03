@@ -24,7 +24,7 @@ marimo edit lessons/03_home_rest_and_back_to_backs.py
 
 5. **Read the four-row table.** This table splits non-neutral games into four groups: both teams on short rest, only the home team, only the away team, and neither. Each game is in one row, and the game counts add up to the non-neutral games. Compare only the home team on short rest with only the away team on short rest. That is the comparison about which side was more tired.
 
-6. **Change leagues.** Baseball teams play on most days, so a one-day gap is ordinary and the rest split is small. Basketball and hockey mix back-to-backs with days off. Football weeks are longer, so move the short-rest slider past one day before games qualify as short rest.
+6. **Change leagues.** Baseball teams play on most days, so a one-day gap is ordinary and the rest split is small. Basketball and hockey mix back-to-backs with days off. Football weeks are longer, so move the short-rest slider to 4, its top setting, before any NFL games qualify as short rest.
 
 7. **Finish with What to notice.** These are averages over many opponents. A tired team can also be traveling, or in a hard stretch. The number says what happened on short rest. It does not separate those reasons.
 

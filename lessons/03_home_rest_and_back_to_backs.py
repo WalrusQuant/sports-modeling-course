@@ -188,27 +188,32 @@ def _(alt, games, league, league_games, mo, pl, short_rest):
 
 @app.cell
 def _(games, league, league_games, mo, pl, short_rest):
-    _df = league_games(games, league.value).filter(~pl.col("neutral_site"))
-    _home = _df.select(
+    _all = league_games(games, league.value)
+    _home = _all.select(
         "game_id",
         "game_date",
         pl.col("home_team_abbr").alias("team"),
         pl.lit("home").alias("side"),
+        "neutral_site",
     )
-    _away = _df.select(
+    _away = _all.select(
         "game_id",
         "game_date",
         pl.col("away_team_abbr").alias("team"),
         pl.lit("away").alias("side"),
+        "neutral_site",
     )
     _long = pl.concat([_home, _away]).sort(["team", "game_date", "game_id"])
     _long = _long.with_columns(
         pl.col("game_date").diff().over("team").dt.total_days().alias("days_since_previous")
     )
-    _home_gap = _long.filter(pl.col("side") == "home").select(
+    # Gap uses every game, including a neutral-site game. The table keeps non-neutral games.
+    _kept = _long.filter(~pl.col("neutral_site"))
+    _df = _all.filter(~pl.col("neutral_site"))
+    _home_gap = _kept.filter(pl.col("side") == "home").select(
         "game_id", pl.col("days_since_previous").alias("home_gap")
     )
-    _away_gap = _long.filter(pl.col("side") == "away").select(
+    _away_gap = _kept.filter(pl.col("side") == "away").select(
         "game_id", pl.col("days_since_previous").alias("away_gap")
     )
     _joined = (
@@ -290,8 +295,8 @@ def _(mo):
     Baseball teams play on most days, so a one-day gap is the ordinary game
     and the rest split is small. Basketball and hockey mix back-to-backs with
     days off, and the short-rest margin is the comparison to look at. Football
-    weeks are longer, so the short-rest slider has to move past one day before
-    any games qualify.
+    weeks are longer, so the short-rest slider has to reach 4, its top
+    setting, before any NFL games qualify.
 
     These are averages over many opponents. A tired team can also be a team
     that travels, or a team in the middle of a hard stretch. The number says

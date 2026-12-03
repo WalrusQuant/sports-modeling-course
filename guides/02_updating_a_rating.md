@@ -30,7 +30,7 @@ marimo edit lessons/02_updating_a_rating.py
 
 5. **Read the final-rating table.** Each team has games, wins, win rate, and the rating after its last game, for your K. A tie counts as half a win in the update. Compare the rating column with the win rate. They will usually agree on who was strong, but they are not the same number. The rating also depends on who the team played and on the order of the games.
 
-6. **Finish with What to notice.** Early in the season one game is a large share of the evidence, so the line jumps. Later, the same K moves the rating less relative to everything already stored. The home edge is added only inside that game's win chance. It is not stored in the team rating, so a team is not marked stronger just for playing at home.
+6. **Finish with What to notice.** K is the same for every game, so the same surprise moves the rating as much late in the season as early. Lesson 4 is different: imaginary games make each new game a smaller share of the total. The home edge is added only inside that game's win chance. It is not stored in the team rating, so a team is not marked stronger just for playing at home.
 
 ## Check yourself
 

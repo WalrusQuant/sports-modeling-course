@@ -289,7 +289,7 @@ def _(
                 "A smaller width makes that chance more extreme. A larger width "
                 "pulls it back toward one half, even when the predicted margin stays put. "
                 "More imaginary games pull both teams toward the league average, "
-                "so the predicted margin shrinks."
+                "so the predicted margin moves toward the home bump."
             ),
             mo.md("Games these two teams played in the snapshot:"),
             _meetings if _meetings.height else mo.md("They did not play each other."),
