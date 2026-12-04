@@ -18,19 +18,19 @@ marimo edit lessons/09_grading_against_the_closing_line.py
 
 ## Walkthrough
 
-**Setup.** This is the first cell, above the introduction. It imports the libraries and loads the games. It shows nothing. You do not change it.
+**Setup.** This box imports the libraries and loads the frozen games. It shows nothing. You do not change it. It does not load the DraftKings closes. Those are read later, from `data/draftkings_closes.parquet`.
 
-**Introduction.** This is the text titled "Grading against the closing line." It says the lesson keeps the lesson 8 check and also puts the DraftKings closing price next to the model's chance. It does not calculate anything. The next box is code.
+**Introduction.** This is the text titled "Grading against the closing line." The lesson keeps the lesson 8 check and also puts the DraftKings closing price next to the model's chance. A null moneyline, including a close stored as the text OFF, is not a price. The close comparison uses only games with a numeric close and a winner.
 
-**League dropdown.** This code box builds the League menu. It starts at NBA, and the choices are MLB, NBA, NFL, and NHL. Running it only puts that menu on the page. It does not score anything.
+**League dropdown.** This box only puts the League menu on the page. It starts at NBA, and the choices are MLB, NBA, NFL, and NHL. Changing the league changes which games the later boxes score.
 
-**The three sliders.** This code box builds the three model sliders. Imaginary games at the league average starts at 10. Home bump, in points, starts at that league's average home margin. Width of margins, in points, starts at the standard deviation of home margins. Above the sliders it prints those starting points for the league you picked. These sliders change the model. They do not change the DraftKings close.
+**The three sliders.** These sliders change the model. Imaginary games at the league average starts at 10. Home bump starts at that league's average home margin. Width of margins starts at the standard deviation of home margins. The note above the sliders prints those starting points. None of these sliders change the DraftKings close.
 
-**Turn the two closing moneylines into a home price.** This code box reads the DraftKings closes from disk and joins them to the model's walk-forward chances. It turns each American closing moneyline into a raw implied probability, then divides the home raw probability by the sum of the two. That removes the book's margin. It shows the formula, works one game as an example, and checks the result against the stored column `draftkings_close_home_prob`.
+**Turn the two closing moneylines into a home price.** Positive American odds become `100 / (odds + 100)`. Negative American odds become `(-odds) / ((-odds) + 100)`. The home price is the home raw probability divided by the sum of the two raw probabilities. That removes the book's margin. The page works one game as an example: both moneylines, both raw probabilities, their sum, and the home price. The sum is more than 1 because of the book's margin. It then checks that price against the stored column `draftkings_close_home_prob` and reports the largest absolute difference.
 
-**Score the model and the close.** This code box does two scores. First it repeats the lesson 8 check on every game with a winner: this model, always one half, always the season home-win rate, and a home-win rate from games already played. Then, on the games that also have a numeric DraftKings close, it compares the model's log loss with the close's log loss. It draws the chart, blue for the model and orange for the close, and lists those games with both moneylines, the close price, the model chance, and the result.
+**Score the model and the close.** There are two scores. The first is the lesson 8 check, on every game with a winner: this model, always one half, always the season home-win rate, and a home-win rate from games already played. The second is only the games that also have a numeric DraftKings close. On those games, compare the model's log loss with the close's log loss. The model's number in that second line can differ from the lesson 8 line, because games with no numeric close are left out. On the chart, blue is the model and orange is the close. A dot on the dashed line means that bin won as often as the chance or the price said. The table lists those games with both moneylines, the close price, the model chance, and the result.
 
-**What to notice.** This is the closing text. The lesson 8 check still uses every game with a winner. The close comparison leaves out games with no numeric DraftKings close. Moving the sliders changes the model and leaves the close where it was.
+**What to notice.** Moving a slider can change the model's log loss. The close stays where it was, because it is the price from before the game. A smaller margin width pushes the model's favorites toward 0 and 1. A smaller log loss means that set of numbers was closer to these results. It does not make the DraftKings price the true chance. Thin bins jump, and the NFL comparison is a short list of games.
 
 ## Check yourself
 
