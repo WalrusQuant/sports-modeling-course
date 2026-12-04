@@ -5,6 +5,14 @@ app = marimo.App(width="medium", app_title="1. What a rating is")
 
 
 @app.cell
+def _(mo):
+    mo.md("""
+    **Setup.** This box imports the libraries and loads the frozen games and the snapshot record. It shows nothing. You do not change it.
+    """)
+    return
+
+
+@app.cell
 def _():
     import sys
 
@@ -60,6 +68,14 @@ def _(mo):
 
 
 @app.cell
+def _(mo):
+    mo.md("""
+    **Snapshot.** This box counts the stored games by league and season, and lists the source rows from `data/snapshot.json`. It puts those tables on the page. There is no league menu or slider here.
+    """)
+    return
+
+
+@app.cell
 def _(games, mo, pl, snapshot):
     _counts = (
         games.group_by("league", "season")
@@ -108,6 +124,14 @@ def _(mo):
 
 @app.cell
 def _(mo):
+    mo.md("""
+    **Four sliders.** This box builds ratings you choose. They are not fit to the games. Home rating starts at 1560. Away rating starts at 1460. Scale, in rating points, starts at 200. Home edge, in rating points, starts at 30. Running it only puts the sliders on the page.
+    """)
+    return
+
+
+@app.cell
+def _(mo):
     home_rating = mo.ui.slider(
         start=1200,
         stop=1800,
@@ -150,6 +174,14 @@ def _(mo):
     )
     mo.vstack([home_rating, away_rating, rating_scale, rating_edge])
     return away_rating, home_rating, rating_edge, rating_scale
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    **The curve.** This box adds the home edge to the rating gap and turns that into a home win chance. It draws the curve and marks your setting with a dot. Move a rating and the dot moves along the curve. Move the scale and the curve flattens or steepens.
+    """)
+    return
 
 
 @app.cell
@@ -215,6 +247,14 @@ def _(mo):
 
 
 @app.cell
+def _(mo):
+    mo.md("""
+    **League.** This box builds the league menu. It starts at NBA. Changing the league changes the teams and the point sliders in the next box.
+    """)
+    return
+
+
+@app.cell
 def _(LEAGUES, mo):
     league = mo.ui.dropdown(
         options=LEAGUES,
@@ -224,6 +264,14 @@ def _(LEAGUES, mo):
     )
     league
     return (league,)
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    **Home team and point sliders.** This box builds the home-team menu and two sliders in points. The scale starts at 4 in MLB, 12 in the NBA, 10 in the NFL, and 2 in the NHL. The home edge starts at that league's average home margin. The note above the controls prints the home win rate and that average margin.
+    """)
+    return
 
 
 @app.cell
@@ -277,6 +325,14 @@ def _(games, league, league_games, mo, season_environment, team_options):
 
 
 @app.cell
+def _(mo):
+    mo.md("""
+    **Away team.** This box builds the away-team menu for the league you picked and leaves the home team off the list. Changing the home team or the league rebuilds the menu.
+    """)
+    return
+
+
+@app.cell
 def _(games, home_team, league, league_games, mo, team_options):
     _df = league_games(games, league.value)
     _opts = {k: v for k, v in team_options(_df).items() if v != home_team.value}
@@ -289,6 +345,14 @@ def _(games, home_team, league, league_games, mo, team_options):
     )
     away_team
     return (away_team,)
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    **Margin ratings.** This box gives every team an average scoring margin, with home games and away games mixed. It turns the gap between the two teams you picked, plus the home edge, into a home win chance on the same curve, now in points. It also lists the games those two teams played.
+    """)
+    return
 
 
 @app.cell

@@ -5,6 +5,14 @@ app = marimo.App(width="medium", app_title="4. Bayesian updating")
 
 
 @app.cell
+def _(mo):
+    mo.md("""
+    **Setup.** This box imports the libraries and loads the frozen games. It shows nothing. You do not change it.
+    """)
+    return
+
+
+@app.cell
 def _():
     import sys
 
@@ -52,6 +60,14 @@ def _(mo):
 
 
 @app.cell
+def _(mo):
+    mo.md("""
+    **League and prior.** This box builds the league menu and the prior-strength slider. The league starts at NBA. The slider starts at 8, which is 8 imaginary wins and 8 imaginary losses. Running it only puts those controls on the page.
+    """)
+    return
+
+
+@app.cell
 def _(LEAGUES, mo):
     league = mo.ui.dropdown(
         options=LEAGUES, value="NBA", label="League", allow_select_none=False
@@ -71,6 +87,14 @@ def _(LEAGUES, mo):
 
 
 @app.cell
+def _(mo):
+    mo.md("""
+    **Team.** This box builds a menu of teams in the league you picked. The next boxes follow that team's games. Changing the league rebuilds the menu.
+    """)
+    return
+
+
+@app.cell
 def _(games, league, league_games, mo, team_options):
     _opts = team_options(league_games(games, league.value))
     team = mo.ui.dropdown(
@@ -82,6 +106,14 @@ def _(games, league, league_games, mo, team_options):
     )
     team
     return (team,)
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    **Games into the season.** This box lists the chosen team's games in date order and builds a slider for how far into that season to look. The slider starts at 10, or at the team's game count if the team played fewer than 10. It also prints how many games that team played.
+    """)
+    return
 
 
 @app.cell
@@ -116,6 +148,14 @@ def _(games, league, league_games, mo, pl, team):
     )
     mo.vstack([through_game, mo.md(f"{team.value} played {team_games.height} games in this snapshot.")])
     return team_games, through_game
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    **Raw rate and posterior.** This box walks the team's games and computes `(a + w) / (2a + w + l)`. A tie counts as half a win and half a loss. It prints the raw win rate and the posterior after the game you picked, and charts both for the whole season. Orange is the raw rate. Blue is the posterior.
+    """)
+    return
 
 
 @app.cell
@@ -199,6 +239,14 @@ def _(alt, mo, pl, prior_each, team, team_games, through_game):
 
 
 @app.cell
+def _(mo):
+    mo.md("""
+    **Same sample size.** This box finds the fewest games any team in the league played, and builds a slider that cannot go past that count. The lowest setting is 5. It opens at 15, or at that minimum if the minimum is smaller. Every team can be lined up after the same number of games.
+    """)
+    return
+
+
+@app.cell
 def _(games, league, league_games, mo, pl):
     _df = league_games(games, league.value)
     _home = _df.select(
@@ -235,6 +283,14 @@ def _(games, league, league_games, mo, pl):
         ]
     )
     return (snapshot_n,)
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    **Every team.** This box takes each team's first games, up to the sample-size slider, and plots raw win rate against the posterior. The dashed line is where those two would match. Raise the prior and the dots move toward one half. Raise the game count and they drift toward the line.
+    """)
+    return
 
 
 @app.cell

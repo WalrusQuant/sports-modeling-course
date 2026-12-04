@@ -5,6 +5,14 @@ app = marimo.App(width="medium", app_title="8. Checking a model")
 
 
 @app.cell
+def _(mo):
+    mo.md("""
+    **Setup.** This box imports the libraries and loads the frozen games. It shows nothing. You do not change it.
+    """)
+    return
+
+
+@app.cell
 def _():
     import sys
 
@@ -71,12 +79,28 @@ def _(mo):
 
 
 @app.cell
+def _(mo):
+    mo.md("""
+    **League.** This box builds the league menu. It starts at NBA. Changing the league changes which games are scored and where the sliders start.
+    """)
+    return
+
+
+@app.cell
 def _(LEAGUES, mo):
     league = mo.ui.dropdown(
         options=LEAGUES, value="NBA", label="League", allow_select_none=False
     )
     league
     return (league,)
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    **Three sliders.** This box builds imaginary games, the home bump, and the width of margins. Imaginary games starts at 10. The home bump starts at that league's average home margin. The width starts at the standard deviation of home margins. The note above the sliders prints those measured starting points. These sliders change the model.
+    """)
+    return
 
 
 @app.cell
@@ -126,6 +150,14 @@ def _(games, league, league_games, mo, season_environment):
         ]
     )
     return home_edge, prior_games, sigma
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    **Calibration and log loss.** This box walks the season in order and scores the pregame home-win chance against the result. It prints four log losses: this model, always one half, the season home-win rate, and a home-win rate from games already played. The chart bins those chances. A tie has no winner, so it is left out.
+    """)
+    return
 
 
 @app.cell

@@ -5,6 +5,14 @@ app = marimo.App(width="medium", app_title="6. Player ratings")
 
 
 @app.cell
+def _(mo):
+    mo.md("""
+    **Setup.** This box imports the libraries, keeps the NBA games, and loads the NBA player log. It shows nothing. You do not change it.
+    """)
+    return
+
+
+@app.cell
 def _():
     import sys
 
@@ -57,6 +65,14 @@ def _(mo, players):
 
 @app.cell
 def _(mo):
+    mo.md("""
+    **Three filters.** This box builds the filters for the player table. Minimum games played starts at 20. Minimum minutes per game played starts at 15. Imaginary games of plus/minus zero starts at 10. The first two decide who is listed. The third pulls the shrunk rating toward zero.
+    """)
+    return
+
+
+@app.cell
+def _(mo):
     min_games = mo.ui.slider(
         start=5,
         stop=60,
@@ -89,6 +105,14 @@ def _(mo):
     )
     mo.vstack([min_games, min_minutes, prior_games])
     return min_games, min_minutes, prior_games
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    **Player table.** This box keeps games the player played, with a plus/minus, and drops rows that miss the games or minutes filter. Shrunk plus/minus is `games / (games + imaginary games) × average plus/minus`. A player who changed teams has one row per team. The table is sorted by the shrunk column.
+    """)
+    return
 
 
 @app.cell
@@ -138,6 +162,14 @@ def _(min_games, min_minutes, mo, pl, players, prior_games):
 
 
 @app.cell
+def _(mo):
+    mo.md("""
+    **Games missed.** This box builds the team menu, the coach's-decision box, and the minimum games out. The coach's-decision box starts off, so those absences are left out. Minimum games out starts at 1. A game out is a did-not-play row that passes that rule.
+    """)
+    return
+
+
+@app.cell
 def _(games, mo, team_options):
     _opts = team_options(games)
     team = mo.ui.dropdown(
@@ -175,6 +207,14 @@ def _(games, mo, team_options):
         ]
     )
     return include_coach, min_out, team
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    **Player.** This box lists players on the team who played at least 10 games and were out at least as often as the minimum. Each label shows games played and games out. If nobody qualifies, the page says so instead of offering a menu.
+    """)
+    return
 
 
 @app.cell
@@ -228,6 +268,14 @@ def _(games, include_coach, min_out, mo, pl, players, team):
         _picker = player
     mo.vstack([_picker])
     return (player,)
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    **Played and out.** This box compares the team's scoring margin in games the player played with games the player was out. It also gives plus/minus and points in the games played, and lists the games out with the date, the opponent, the reason, and the team margin.
+    """)
+    return
 
 
 @app.cell

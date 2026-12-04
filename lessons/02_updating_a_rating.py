@@ -5,6 +5,14 @@ app = marimo.App(width="medium", app_title="2. Updating a rating")
 
 
 @app.cell
+def _(mo):
+    mo.md("""
+    **Setup.** This box imports the libraries and loads the frozen games. It shows nothing. You do not change it.
+    """)
+    return
+
+
+@app.cell
 def _():
     import sys
 
@@ -53,6 +61,14 @@ def _(mo):
 
 
 @app.cell
+def _(mo):
+    mo.md("""
+    **League and step size.** This box builds the league menu and three sliders. The league starts at NBA. Step size K starts at 20. Scale, in rating points, starts at 200. Home edge, in rating points, starts at 30. Running it only puts those controls on the page.
+    """)
+    return
+
+
+@app.cell
 def _(LEAGUES, mo):
     league = mo.ui.dropdown(
         options=LEAGUES, value="NBA", label="League", allow_select_none=False
@@ -92,6 +108,14 @@ def _(LEAGUES, mo):
 
 
 @app.cell
+def _(mo):
+    mo.md("""
+    **Team to follow.** This box builds a menu of teams in the league you picked. The chart in the next box follows that team. Changing the league rebuilds the menu.
+    """)
+    return
+
+
+@app.cell
 def _(games, league, league_games, mo, team_options):
     _opts = team_options(league_games(games, league.value))
     team = mo.ui.dropdown(
@@ -103,6 +127,14 @@ def _(games, league, league_games, mo, team_options):
     )
     team
     return (team,)
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    **Rating path.** This box walks the season in date order, then game id, and updates ratings with `new = old + K × (result − chance)`. It describes the team's first game, including the chance, the result, and the size of the step. The chart draws your K in blue and a step of K = 5 in orange.
+    """)
+    return
 
 
 @app.cell
@@ -159,6 +191,14 @@ def _(alt, games, home_edge, k_slider, league, league_games, mo, pl, run_elo, sc
             ),
         ]
     )
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    **Final ratings.** This box runs the same update again and lists each team's games, wins, win rate, and rating after its last game. A tie counts as half a win. The table is sorted by rating.
+    """)
     return
 
 

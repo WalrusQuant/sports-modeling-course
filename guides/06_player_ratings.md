@@ -20,15 +20,21 @@ marimo edit lessons/06_player_ratings.py
 
 ## Walkthrough
 
-1. **Set the three filters.** Minimum games played starts at 20. Minimum minutes per game played starts at 15. Imaginary games of plus/minus zero starts at 10. The first two decide who is in the table. The third decides how far the shrunk column is pulled toward zero.
+**Setup.** This box imports the libraries, keeps the NBA games, and loads the NBA player log. It shows nothing. You do not change it.
 
-2. **Read the player table.** Each row is a player on a team. A player who changed teams has one row per team. Compare plus/minus with shrunk plus/minus. Raise the imaginary-game count and the shrunk column moves toward zero. Players with fewer games move more.
+**Introduction.** This is the text titled "Player ratings, and games missed." It fills in the row count from the player file. Plus/minus is how the score moved while that player was on the court. The shrunk rating is `games / (games + imaginary games) × average plus/minus`, and the imaginary games are plus/minus zero. The second part of the lesson compares the team's scoring margin in games the player played with games the player was out. MLB, NFL, and NHL logs are split by role, so this lesson stays with the NBA file. Every number below is computed from those rows.
 
-3. **Switch to games missed.** Pick a team. A game out is a did-not-play row. By default, a coach's decision is left out of that count. Turn on Count a coach's decision as a game out to include those. Minimum games out starts at 1. Then pick a player from the list, which shows how many games that player played and how many they were out.
+**Three filters.** Minimum games played starts at 20, and it runs from 5 to 60. Minimum minutes per game played starts at 15, and it runs from 0 to 36. Imaginary games of plus/minus zero starts at 10, and it runs from 0 to 40. The first two decide who is in the player table. The third decides how far the shrunk column is pulled toward zero. These filters do not change the games-missed controls further down. Those have their own box.
 
-4. **Compare played and out.** You get the team's average scoring margin in games the player played, and in games the player was out, plus the difference. The list of games out shows the date, the opponent, the reason, and the team margin. Opponents and the rest of the roster change between these games. A handful of absences can swing the gap.
+**Player table.** This box keeps games the player played that have a plus/minus. Each row is a player on a team. A player who changed teams has one row per team. The page says how many rows clear the filters. Compare plus/minus with shrunk plus/minus. Raise the imaginary-game count and the shrunk column moves toward zero. Players with fewer games move more. The table is sorted by the shrunk column, strongest first.
 
-5. **Finish with What to notice.** Plus/minus follows the minutes a player was in the game. The played-versus-out margin follows games the player missed entirely. They answer different questions. A player can have a strong plus/minus and still be on a team whose results barely change when they sit, or the other way around.
+**Games missed.** Pick a team. A game out is a did-not-play row. The box labeled Count a coach's decision as a game out starts off, so a reason stored as a coach's decision is left out. Turn it on to include those. Minimum games out starts at 1, and it runs from 1 to 20. The note on the page says the default comparison is about absences the log lists for another reason.
+
+**Player.** The menu lists players on that team who played at least 10 games and were out at least as often as the minimum. Each label shows games played and games out. If nobody qualifies, the page says to lower the minimum or count a coach's decision, and it does not offer a player. Changing the team, the checkbox, or the minimum rebuilds the list.
+
+**Played and out.** For the player you picked, the page gives games played, average plus/minus when that column is present, average points, and the team's average scoring margin in the games played. It then gives games out under the current rule, the team's average margin in those games, and played minus out. The list of games out shows the date, the opponent, the reason, and the team margin. Opponents and the rest of the roster change between these games. A handful of absences can swing the gap. The page says to treat that the way lesson 4 treats a handful of wins.
+
+**What to notice.** Plus/minus follows the minutes a player was in the game. The played-versus-out margin follows games the player missed entirely. They answer different questions. A player can have a strong plus/minus and still be on a team whose results barely change when they sit, or the other way around.
 
 ## Check yourself
 
