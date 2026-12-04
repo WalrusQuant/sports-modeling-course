@@ -24,7 +24,7 @@ marimo edit lessons/08_checking_a_model.py
 
 4. **Move the width and the imaginary games.** A smaller margin width pushes favorites toward 0 and 1. That can help the log loss when favorites really do win, and hurt when a bin of sure things loses more often than the chance allows. A larger width keeps chances nearer one half. More imaginary games make early results move the chance less. That is the prior from lesson 4, now inside a check against games the rating had not seen yet.
 
-5. **Finish with What to notice.** This is the last lesson. The check is about chances built from earlier games only, which is the difference from lesson 7, where the season was replayed with ratings fit to that same season.
+5. **Finish with What to notice.** The check is about chances built from earlier games only, which is the difference from lesson 7, where the season was replayed with ratings fit to that same season. Lesson 9 keeps this check and sets the model's pregame chance next to the DraftKings closing price on the same games.
 
 ## Check yourself
 
@@ -43,4 +43,4 @@ Try these before you open the answers.
 
 </details>
 
-This is the last lesson. The lesson list is in the [README](../README.md#lessons).
+Next: [Lesson 9. Grading against the closing line](09_grading_against_the_closing_line.md).

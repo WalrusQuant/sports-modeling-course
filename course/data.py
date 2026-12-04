@@ -13,6 +13,7 @@ import polars as pl
 ROOT = Path(__file__).resolve().parents[1]
 GAMES_PATH = ROOT / "data" / "games.parquet"
 PLAYER_GAMES_PATH = ROOT / "data" / "nba_player_games.parquet"
+CLOSES_PATH = ROOT / "data" / "draftkings_closes.parquet"
 SNAPSHOT_PATH = ROOT / "data" / "snapshot.json"
 
 LEAGUES = ["MLB", "NBA", "NFL", "NHL"]
@@ -26,6 +27,14 @@ def load_games() -> pl.DataFrame:
 def load_nba_player_games() -> pl.DataFrame:
     """NBA regular-season player rows for the same season as the NBA games."""
     return pl.read_parquet(PLAYER_GAMES_PATH)
+
+
+def load_draftkings_closes() -> pl.DataFrame:
+    """DraftKings closing moneylines, one row per game in the games file.
+
+    A null moneyline means that game has no numeric DraftKings close.
+    """
+    return pl.read_parquet(CLOSES_PATH)
 
 
 def load_snapshot() -> dict:
