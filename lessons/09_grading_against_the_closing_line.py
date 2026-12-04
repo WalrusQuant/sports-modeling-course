@@ -5,6 +5,14 @@ app = marimo.App(width="medium", app_title="9. Grading against the closing line"
 
 
 @app.cell
+def _(mo):
+    mo.md("""
+    **Cell 1. Setup.** This is the first cell, above the introduction. It imports the libraries and loads the games. It shows nothing. You do not change it.
+    """)
+    return
+
+
+@app.cell
 def _():
     import sys
 
@@ -71,12 +79,28 @@ def _(mo):
 
 
 @app.cell
+def _(mo):
+    mo.md("""
+    **Cell 3. League dropdown.** This code box builds the League menu. It starts at NBA, and the choices are MLB, NBA, NFL, and NHL. Running it only puts that menu on the page. It does not score anything.
+    """)
+    return
+
+
+@app.cell
 def _(LEAGUES, mo):
     league = mo.ui.dropdown(
         options=LEAGUES, value="NBA", label="League", allow_select_none=False
     )
     league
     return (league,)
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    **Cell 4. The three sliders.** This code box builds the three model sliders. Imaginary games at the league average starts at 10. Home bump, in points, starts at that league's average home margin. Width of margins, in points, starts at the standard deviation of home margins. Above the sliders it prints those starting points for the league you picked. These sliders change the model. They do not change the DraftKings close.
+    """)
+    return
 
 
 @app.cell
@@ -126,6 +150,14 @@ def _(games, league, league_games, mo, season_environment):
         ]
     )
     return home_edge, prior_games, sigma
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    **Cell 5. Turn the two closing moneylines into a home price.** This code box reads the DraftKings closes from disk and joins them to the model's walk-forward chances. It turns each American closing moneyline into a raw implied probability, then divides the home raw probability by the sum of the two. That removes the book's margin. It shows the formula, works one game as an example, and checks the result against the stored column `draftkings_close_home_prob`.
+    """)
+    return
 
 
 @app.cell
@@ -228,6 +260,14 @@ def _(
         ]
     )
     return (graded,)
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    **Cell 6. Score the model and the close.** This code box does two scores. First it repeats the lesson 8 check on every game with a winner: this model, always one half, always the season home-win rate, and a home-win rate from games already played. Then, on the games that also have a numeric DraftKings close, it compares the model's log loss with the close's log loss. It draws the chart, blue for the model and orange for the close, and lists those games with both moneylines, the close price, the model chance, and the result.
+    """)
+    return
 
 
 @app.cell
