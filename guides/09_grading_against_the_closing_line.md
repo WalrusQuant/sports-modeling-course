@@ -18,19 +18,19 @@ marimo edit lessons/09_grading_against_the_closing_line.py
 
 ## Walkthrough
 
-1. **Cell 1. Setup.** This is the first cell, above the introduction. It imports the libraries and loads the games. It shows nothing. You do not change it.
+**Setup.** This is the first cell, above the introduction. It imports the libraries and loads the games. It shows nothing. You do not change it.
 
-2. **Cell 2. Introduction.** This is the text titled "Grading against the closing line." It says the lesson keeps the lesson 8 check and also puts the DraftKings closing price next to the model's chance. It does not calculate anything. The next box is code.
+**Introduction.** This is the text titled "Grading against the closing line." It says the lesson keeps the lesson 8 check and also puts the DraftKings closing price next to the model's chance. It does not calculate anything. The next box is code.
 
-3. **Cell 3. League dropdown.** This code box builds the League menu. It starts at NBA, and the choices are MLB, NBA, NFL, and NHL. Running it only puts that menu on the page. It does not score anything.
+**League dropdown.** This code box builds the League menu. It starts at NBA, and the choices are MLB, NBA, NFL, and NHL. Running it only puts that menu on the page. It does not score anything.
 
-4. **Cell 4. The three sliders.** This code box builds the three model sliders. Imaginary games at the league average starts at 10. Home bump, in points, starts at that league's average home margin. Width of margins, in points, starts at the standard deviation of home margins. Above the sliders it prints those starting points for the league you picked. These sliders change the model. They do not change the DraftKings close.
+**The three sliders.** This code box builds the three model sliders. Imaginary games at the league average starts at 10. Home bump, in points, starts at that league's average home margin. Width of margins, in points, starts at the standard deviation of home margins. Above the sliders it prints those starting points for the league you picked. These sliders change the model. They do not change the DraftKings close.
 
-5. **Cell 5. Turn the two closing moneylines into a home price.** This code box reads the DraftKings closes from disk and joins them to the model's walk-forward chances. It turns each American closing moneyline into a raw implied probability, then divides the home raw probability by the sum of the two. That removes the book's margin. It shows the formula, works one game as an example, and checks the result against the stored column `draftkings_close_home_prob`.
+**Turn the two closing moneylines into a home price.** This code box reads the DraftKings closes from disk and joins them to the model's walk-forward chances. It turns each American closing moneyline into a raw implied probability, then divides the home raw probability by the sum of the two. That removes the book's margin. It shows the formula, works one game as an example, and checks the result against the stored column `draftkings_close_home_prob`.
 
-6. **Cell 6. Score the model and the close.** This code box does two scores. First it repeats the lesson 8 check on every game with a winner: this model, always one half, always the season home-win rate, and a home-win rate from games already played. Then, on the games that also have a numeric DraftKings close, it compares the model's log loss with the close's log loss. It draws the chart, blue for the model and orange for the close, and lists those games with both moneylines, the close price, the model chance, and the result.
+**Score the model and the close.** This code box does two scores. First it repeats the lesson 8 check on every game with a winner: this model, always one half, always the season home-win rate, and a home-win rate from games already played. Then, on the games that also have a numeric DraftKings close, it compares the model's log loss with the close's log loss. It draws the chart, blue for the model and orange for the close, and lists those games with both moneylines, the close price, the model chance, and the result.
 
-7. **Cell 7. What to notice.** This is the closing text. The lesson 8 check still uses every game with a winner. The close comparison leaves out games with no numeric DraftKings close. Moving the sliders changes the model and leaves the close where it was.
+**What to notice.** This is the closing text. The lesson 8 check still uses every game with a winner. The close comparison leaves out games with no numeric DraftKings close. Moving the sliders changes the model and leaves the close where it was.
 
 ## Check yourself
 
