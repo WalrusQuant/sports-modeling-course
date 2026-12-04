@@ -5,6 +5,14 @@ app = marimo.App(width="medium", app_title="3. Home, rest, and back-to-backs")
 
 
 @app.cell
+def _(mo):
+    mo.md("""
+    **Setup.** This box imports the libraries and loads the frozen games. It shows nothing. You do not change it.
+    """)
+    return
+
+
+@app.cell
 def _():
     import sys
 
@@ -42,6 +50,14 @@ def _(mo):
     the previous game was yesterday: a back-to-back. A gap of 0 is a second
     game on the same day. The first game of the season has no previous game,
     so it stays out of the rest chart.
+    """)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    **Home table.** This box measures every league, with neutral-site games left out. It shows the home win rate, the average home margin, and the ties. The margin is home score minus away score. There is no slider in this box.
     """)
     return
 
@@ -90,6 +106,14 @@ def _(mo):
 
 
 @app.cell
+def _(mo):
+    mo.md("""
+    **League and short rest.** This box builds the league menu and the short-rest slider. The league starts at NBA. The slider starts at 1, and it runs from 1 to 4. A gap of that many days or fewer counts as a short rest in the boxes below.
+    """)
+    return
+
+
+@app.cell
 def _(LEAGUES, mo):
     league = mo.ui.dropdown(
         options=LEAGUES, value="NBA", label="League", allow_select_none=False
@@ -106,6 +130,14 @@ def _(LEAGUES, mo):
     )
     mo.vstack([league, short_rest])
     return league, short_rest
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    **Rest chart.** This box counts days since each team's previous game and charts the average scoring margin for each gap. A team's first game has no gap, so it stays out. The text counts back-to-backs and same-day second games, then compares short rest with a longer gap at the slider setting.
+    """)
+    return
 
 
 @app.cell
@@ -183,6 +215,14 @@ def _(alt, games, league, league_games, mo, pl, short_rest):
             _by_gap,
         ]
     )
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    **Short-rest split.** This box splits the non-neutral games into four groups: both teams on a short rest, only the home team, only the away team, and neither. Each game is in one row. The gap still counts a neutral-site game as a previous game. Moving the slider changes who lands in each row.
+    """)
     return
 
 

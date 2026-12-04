@@ -5,6 +5,14 @@ app = marimo.App(width="medium", app_title="5. Margin and total")
 
 
 @app.cell
+def _(mo):
+    mo.md("""
+    **Setup.** This box imports the libraries and loads the frozen games. It shows nothing. You do not change it. It does not fit the offense and defense ratings yet.
+    """)
+    return
+
+
+@app.cell
 def _():
     import sys
 
@@ -79,12 +87,28 @@ def _(mo):
 
 
 @app.cell
+def _(mo):
+    mo.md("""
+    **League.** This box builds the league menu. It starts at NBA. Changing the league changes the charts, the sliders, and the teams below.
+    """)
+    return
+
+
+@app.cell
 def _(LEAGUES, mo):
     league = mo.ui.dropdown(
         options=LEAGUES, value="NBA", label="League", allow_select_none=False
     )
     league
     return (league,)
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    **Margin and total charts.** This box histograms the home margin and the total points for every game in the league. It also names the closest home win and the largest home-win margin, which a win-loss record would treat as the same result.
+    """)
+    return
 
 
 @app.cell
@@ -134,6 +158,14 @@ def _(alt, games, league, league_games, mo, pl):
             ),
         ]
     )
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    **Three sliders.** This box builds imaginary games, the home bump, and the width of margins. Imaginary games starts at 10. The home bump starts at that league's average home margin. The width starts at the standard deviation of home margins. The note above the sliders prints those measured starting points.
+    """)
     return
 
 
@@ -188,6 +220,14 @@ def _(games, league, league_games, mo, season_environment):
 
 
 @app.cell
+def _(mo):
+    mo.md("""
+    **Home team.** This box builds the home-team menu for the league you picked. Changing the league rebuilds the menu.
+    """)
+    return
+
+
+@app.cell
 def _(games, league, league_games, mo, team_options):
     _opts = team_options(league_games(games, league.value))
     home_team = mo.ui.dropdown(
@@ -199,6 +239,14 @@ def _(games, league, league_games, mo, team_options):
     )
     home_team
     return (home_team,)
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    **Away team.** This box builds the away-team menu and leaves the home team off the list. Changing the home team or the league rebuilds the menu.
+    """)
+    return
 
 
 @app.cell
@@ -217,6 +265,14 @@ def _(games, home_team, league, league_games, mo, team_options):
     )
     away_team
     return (away_team,)
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    **Predicted score.** This box fits offense and defense on the whole season, shrunk by the imaginary games, with the home bump removed before the averaging. It predicts a home score and an away score for the two teams, then a margin, a total, and the chance the margin is positive. It also lists their meetings and the season ratings.
+    """)
+    return
 
 
 @app.cell

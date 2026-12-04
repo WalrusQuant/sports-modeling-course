@@ -16,17 +16,19 @@ marimo edit lessons/07_simulating_a_season.py
 
 ## Walkthrough
 
-1. **Pick a league and the model sliders.** Imaginary games, home bump, and width of margins are the same three controls as lesson 5. They change the game chances that get replayed.
+**Setup.** This box imports the libraries and loads the frozen games. It shows nothing. You do not change it. It does not replay the schedule.
 
-2. **Set how many seasons, and the seed.** Simulated seasons starts at 80. Random seed starts at 1. The seed picks the random draws. The same seed repeats the same replays. A different seed draws a new set.
+**Introduction.** This is the text titled "Simulating a season." For each game, draw a random number and give the home team the win when the draw is below that team's chance. Repeat the schedule. The chances come from the points model in lesson 5. Offense and defense are fit to the whole season, then every game on that same schedule is replayed. The spread of simulated wins is the luck around those strengths. It is not a forecast made before the season. Lesson 8 checks chances that use only earlier games. Each simulated game has a winner. The one tied NFL game counts as half a win for each team in the actual column.
 
-3. **Pick a team and read the histogram.** The bars are how many simulated seasons ended at each win total for that team. The orange line is the team's actual wins in the snapshot. The text gives the mean simulated wins and the range that holds 80% of the replays, from the 10th percentile to the 90th.
+**League.** This box only puts the league menu on the page. It starts at NBA. Changing the league changes where the model sliders start and which teams are in the menu below.
 
-4. **Read the league table.** Each team has actual wins, mean simulated wins, and those two percentiles. The mean is a typical total for these ratings on this schedule. It is a replay, not a forecast made before the season, and the actual total can sit away from it, including outside the 10th-to-90th range. That range is how many wins this strength might have produced on another roll of the same schedule.
+**Model and simulation sliders.** Imaginary games, the home bump, and the width of margins are the same three controls as lesson 5, with the same starting rules. Imaginary games starts at 10. The home bump starts at that league's average home margin. The width starts at the standard deviation of home margins. Simulated seasons starts at 80, and it runs from 20 to 200 in steps of 10. Random seed starts at 1, and it runs from 0 to 50. The three model sliders change the chances that get replayed. The season count and the seed change the draws, not those chances. The same seed repeats the same replays. A different seed draws a new set.
 
-5. **Change the seed, then add seasons.** Change the seed. The percentiles should stay in the same neighborhood. If they jump around, raise the number of simulated seasons.
+**Team.** This menu lists the teams in the league, and it starts at the first team. The histogram follows that team. Changing the league rebuilds the list.
 
-6. **Finish with What to notice.** A wide histogram means the schedule still had room for luck at these chances. A narrow one means the chances were already extreme, so most replays land in the same place.
+**Replays.** This box fits offense and defense to the whole season, gives every game a home-win chance, and replays the schedule. The text gives the team's actual wins, the mean simulated wins, and the range that holds 80% of the replays, from the 10th percentile to the 90th. The bars are how many simulated seasons ended at each win total. The orange line is the actual win total. A wide chart means the schedule still had room for luck at these chances. A narrow chart means the chances were already extreme, so most replays land in the same place. Change the margin width or the imaginary-game count and that width can move. The table lists every team: actual wins, mean simulated wins, and those two percentiles, sorted by actual wins. The mean is a replay of this schedule, not a forecast made before the season. The actual total can sit away from it, including outside the 10th-to-90th range.
+
+**What to notice.** The simulated mean is a typical win total for these ratings on this schedule. Some actual totals sit near it. Some sit outside the 10th-to-90th range. That range is how many wins this strength might have produced on another roll. Change the seed. The percentiles should stay in the same neighborhood. If they jump around, raise the number of simulated seasons.
 
 ## Check yourself
 

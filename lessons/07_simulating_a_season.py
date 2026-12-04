@@ -5,6 +5,14 @@ app = marimo.App(width="medium", app_title="7. Simulating a season")
 
 
 @app.cell
+def _(mo):
+    mo.md("""
+    **Setup.** This box imports the libraries and loads the frozen games. It shows nothing. You do not change it. It does not replay the schedule yet.
+    """)
+    return
+
+
+@app.cell
 def _():
     import sys
 
@@ -66,12 +74,28 @@ def _(mo):
 
 
 @app.cell
+def _(mo):
+    mo.md("""
+    **League.** This box builds the league menu. It starts at NBA. Changing the league changes the sliders' starting points and the team list below.
+    """)
+    return
+
+
+@app.cell
 def _(LEAGUES, mo):
     league = mo.ui.dropdown(
         options=LEAGUES, value="NBA", label="League", allow_select_none=False
     )
     league
     return (league,)
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    **Model and simulation sliders.** This box builds the three lesson 5 sliders, plus how many seasons to replay and the random seed. Imaginary games starts at 10. The home bump starts at that league's average home margin. The width starts at the standard deviation of home margins. Simulated seasons starts at 80. The seed starts at 1.
+    """)
+    return
 
 
 @app.cell
@@ -132,6 +156,14 @@ def _(games, league, league_games, mo, season_environment):
 
 
 @app.cell
+def _(mo):
+    mo.md("""
+    **Team.** This box builds a menu of teams in the league you picked. The histogram follows that team. Changing the league rebuilds the menu.
+    """)
+    return
+
+
+@app.cell
 def _(games, league, league_games, mo, team_options):
     _opts = team_options(league_games(games, league.value))
     team = mo.ui.dropdown(
@@ -143,6 +175,14 @@ def _(games, league, league_games, mo, team_options):
     )
     team
     return (team,)
+
+
+@app.cell
+def _(mo):
+    mo.md("""
+    **Replays.** This box fits offense and defense to the whole season, gives every game a home-win chance, and replays the schedule. The bars are simulated win totals for the team you picked. The orange line is that team's actual wins. The table lists every team, with the mean and the 10th-to-90th range.
+    """)
+    return
 
 
 @app.cell
