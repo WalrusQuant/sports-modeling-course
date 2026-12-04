@@ -1,5 +1,5 @@
 {
-  "description": "Frozen schedule and results used by every lesson. Copied from public sportsleader-data release files. Lessons read these files only.",
+  "description": "Frozen schedule and results used by the lessons. Copied from public sportsleader-data release files. The game and player files hold scores. data/draftkings_closes.parquet is a separate file of DraftKings closing moneylines for lesson 9.",
   "manifest_url": "https://github.com/WalrusQuant/sportsleader-data/releases/download/manifest/manifest.json",
   "manifest_generated_at": "2026-12-03T10:17:28+00:00",
   "copied_on": "2026-12-03",
@@ -61,5 +61,19 @@
     "why": "Lesson 6 needs one row per player per game with minutes, points, plus/minus, and a did-not-play flag. The NBA player_game_logs file has those columns. Other leagues split players across batting, pitching, skating, goalie, passing, rushing, and receiving files, so they are not in this snapshot."
   },
   "nba_player_games_stored_sha256": "b2cdde2a92538c3466481ac60fe9d862e2e666ef2f0c30dc7bd97d3c15e788a9",
-  "attribution": "Rows are a filtered copy of sportsleader-data release assets (https://github.com/WalrusQuant/sportsleader-data), which collects public game and box-score data, chiefly from ESPN. This course is not affiliated with ESPN or the leagues. The files do not include ratings, forecasts, or betting lines."
+  "draftkings_closes": {
+    "stored_file": "data/draftkings_closes.parquet",
+    "stored_rows": 5244,
+    "stored_sha256": "7739c6f2123e07207c83c60097ec75d70aff8720d6995d6d8d8c3e67975f8fb7",
+    "join": "league and game_id. game_id is the ESPN event id. One row per game in data/games.parquet.",
+    "source": "DraftKings closing moneylines from stored ESPN game-summary pickcenter, moneyline.home.close.odds and moneyline.away.close.odds. A close stored as the text OFF is null.",
+    "probability": "draftkings_close_home_prob is the vig-removed home price: a raw implied probability from each American moneyline, then home_raw / (home_raw + away_raw). Positive odds use 100 / (odds + 100). Negative odds use (-odds) / ((-odds) + 100). It is a market price with the bookmaker margin removed, not the true probability.",
+    "numeric_closes": [
+      {"league": "MLB", "season": 2026, "games": 2429, "numeric": 2429},
+      {"league": "NBA", "season": 2026, "games": 1231, "numeric": 974},
+      {"league": "NFL", "season": 2025, "games": 272, "numeric": 81},
+      {"league": "NHL", "season": 2026, "games": 1312, "numeric": 936}
+    ]
+  },
+  "attribution": "Rows in the game and player files are a filtered copy of sportsleader-data release assets (https://github.com/WalrusQuant/sportsleader-data), which collects public game and box-score data, chiefly from ESPN. This course is not affiliated with ESPN or the leagues. Those two files do not include ratings, forecasts, or betting lines. data/draftkings_closes.parquet is separate: DraftKings closing moneylines for lesson 9, one row per game. A null moneyline means there is no numeric close."
 }

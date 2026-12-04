@@ -245,7 +245,10 @@ def _(mo):
     season when you leave the sliders at their starting points. Move them
     if you want the check to use a bump you chose yourself.
 
-    This is the last lesson.
+    The next lesson keeps this check and sets the model's pregame chance
+    next to the DraftKings closing price on the same games.
+
+    Next: `09_grading_against_the_closing_line.py`.
     """)
     return
 
